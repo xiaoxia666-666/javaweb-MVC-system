@@ -1,0 +1,536 @@
+/* 小夏商店 - 自定义样式表 */
+
+/* ==================== 全局样式 ==================== */
+:root {
+    --primary-color: #ff4e50;
+    --secondary-color: #f9d423;
+    --dark-color: #2c3e50;
+    --light-color: #f8f9fa;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    --muted-color: #6c757d;
+    
+    --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --gradient-dark: linear-gradient(135deg, #2c3e50, #34495e);
+    
+    --border-radius: 15px;
+    --border-radius-sm: 10px;
+    --border-radius-lg: 25px;
+    
+    --box-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --box-shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.15);
+    
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: var(--light-color);
+}
+
+/* ==================== 导航栏样式 ==================== */
+.navbar-custom {
+    box-shadow: var(--box-shadow);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.navbar-brand-custom {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: var(--transition);
+}
+
+.navbar-brand-custom:hover {
+    transform: scale(1.05);
+}
+
+.cart-badge {
+    background: var(--gradient-primary) !important;
+    border-radius: 50%;
+    padding: 0.3em 0.6em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ==================== 按钮样式 ==================== */
+.btn-primary-custom {
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+    border-radius: var(--border-radius-lg);
+    padding: 12px 24px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 78, 80, 0.3);
+    color: white;
+}
+
+.btn-outline-primary-custom {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: var(--border-radius-lg);
+    padding: 10px 22px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-outline-primary-custom:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ==================== 卡片样式 ==================== */
+.card-custom {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    background: white;
+}
+
+.card-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--box-shadow-lg);
+}
+
+.card-header-custom {
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    padding: 1.5rem;
+    border: none;
+}
+
+/* ==================== 表单样式 ==================== */
+.form-control-custom {
+    border: 2px solid #e1e5e9;
+    border-radius: var(--border-radius-sm);
+    padding: 12px 15px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-control-custom:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(255, 78, 80, 0.25);
+    transform: translateY(-2px);
+}
+
+.form-label-custom {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+/* ==================== 搜索框样式 ==================== */
+.search-form {
+    margin-left: auto;
+    margin-right: 1rem;
+}
+
+.search-input {
+    border-radius: var(--border-radius-lg);
+    border: none;
+    padding: 8px 15px;
+    box-shadow: var(--box-shadow-sm);
+    transition: var(--transition);
+}
+
+.search-input:focus {
+    transform: translateY(-2px);
+    box-shadow: var(--box-shadow);
+}
+
+.search-btn {
+    border-radius: var(--border-radius-lg);
+    padding: 8px 20px;
+    background: var(--gradient-primary);
+    border: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 78, 80, 0.3);
+}
+
+/* ==================== 商品卡片样式 ==================== */
+.product-card {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--box-shadow);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--box-shadow-lg);
+}
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1rem;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.product-title:hover {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.product-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius);
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+/* ==================== 页脚样式 ==================== */
+.footer-custom {
+    background: var(--gradient-dark);
+    color: white;
+    padding: 3rem 0 1rem;
+    margin-top: 3rem;
+}
+
+.footer-custom h5 {
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.footer-custom p {
+    color: #bdc3c7;
+    margin-bottom: 0.5rem;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.footer-custom p:hover {
+    color: white;
+}
+
+/* ==================== 面包屑导航 ==================== */
+.breadcrumb-custom {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.breadcrumb-custom .breadcrumb-item a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.breadcrumb-custom .breadcrumb-item a:hover {
+    color: var(--secondary-color);
+}
+
+.breadcrumb-custom .breadcrumb-item.active {
+    color: var(--muted-color);
+}
+
+/* ==================== 消息提示样式 ==================== */
+.alert-custom {
+    border-radius: var(--border-radius-sm);
+    border: none;
+    box-shadow: var(--box-shadow-sm);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== 表格样式 ==================== */
+.table-custom {
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+}
+
+.table-custom .table {
+    margin: 0;
+}
+
+.table-custom .table th {
+    background: #f8f9fa;
+    border: none;
+    padding: 1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.table-custom .table td {
+    border: none;
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.table-custom .table tbody tr {
+    border-bottom: 1px solid #e9ecef;
+    transition: var(--transition);
+}
+
+.table-custom .table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* ==================== 数量控制器 ==================== */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.quantity-btn {
+    width: 35px;
+    height: 35px;
+    border: 2px solid var(--primary-color);
+    background: white;
+    color: var(--primary-color);
+    border-radius: 50%;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quantity-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.quantity-input {
+    width: 60px;
+    text-align: center;
+    border: 2px solid #e9ecef;
+    border-radius: var(--border-radius-sm);
+    padding: 0.5rem;
+    font-weight: 600;
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 768px) {
+    .navbar-nav {
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .search-form {
+        margin: 1rem 0;
+        width: 100%;
+    }
+    
+    .product-image {
+        height: 200px;
+    }
+    
+    .card-custom {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .btn-primary-custom,
+    .btn-outline-primary-custom {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .quantity-control {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
+
+/* ==================== 动画效果 ==================== */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+.fade-in-up:nth-child(2) { animation-delay: 0.2s; }
+.fade-in-up:nth-child(3) { animation-delay: 0.3s; }
+.fade-in-up:nth-child(4) { animation-delay: 0.4s; }
+.fade-in-up:nth-child(5) { animation-delay: 0.5s; }
+.fade-in-up:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== 加载动画 ==================== */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== 工具类 ==================== */
+.text-primary-custom {
+    color: var(--primary-color) !important;
+}
+
+.text-secondary-custom {
+    color: var(--secondary-color) !important;
+}
+
+.bg-primary-custom {
+    background: var(--gradient-primary) !important;
+}
+
+.border-primary-custom {
+    border-color: var(--primary-color) !important;
+}
+
+.shadow-custom {
+    box-shadow: var(--box-shadow) !important;
+}
+
+.rounded-custom {
+    border-radius: var(--border-radius) !important;
+}
+
+.rounded-lg-custom {
+    border-radius: var(--border-radius-lg) !important;
+}
+
+/* ==================== 特殊效果 ==================== */
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+}
+
+.hover-shadow:hover {
+    box-shadow: var(--box-shadow-lg);
+}
+
+/* ==================== 覆盖Bootstrap默认样式 ==================== */
+.btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--border-radius-lg);
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background: var(--gradient-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 78, 80, 0.3);
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(255, 78, 80, 0.25);
+}
+
+.nav-link:hover {
+    color: var(--secondary-color) !important;
+}
+
+/* ==================== 打印样式 ==================== */
+@media print {
+    .navbar,
+    .footer-custom,
+    .btn {
+        display: none !important;
+    }
+    
+    .container {
+        max-width: none !important;
+        padding: 0 !important;
+    }
+    
+    .card-custom {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}
